@@ -1,9 +1,7 @@
-/* Show a cursor only while the animation is running. */
 [data-skill][data-running]::after {
   content: "|";
 }
 
-/* Keep the full list available to screen readers only. */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -18,4 +16,14 @@ header {
   flex-direction: column;
   align-items: center;
   padding: 2rem 0;
+}
+
+header p {
+  text-align: center;
+}
+
+@media (max-width: 27rem) {
+  header p {
+    min-height: 3em;
+  }
 }

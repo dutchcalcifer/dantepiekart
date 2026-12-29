@@ -1,0 +1,39 @@
+.projects {
+  display: grid;
+  gap: 4rem;
+}
+
+.project {
+  display: grid;
+  grid-template-areas:
+    "media"
+    "text";
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.project-media {
+  grid-area: media;
+  aspect-ratio: 16 / 10;
+  background: #eee;
+}
+
+.project-text {
+  grid-area: text;
+}
+
+.project-text h2 {
+  margin-top: 0;
+}
+
+@media (min-width: 48rem) {
+  .project {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "media text";
+    gap: 2rem;
+  }
+
+  .project:nth-of-type(even) {
+    grid-template-areas: "text media";
+  }
+}

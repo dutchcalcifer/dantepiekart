@@ -1,7 +1,9 @@
 ---
-import { Font } from 'astro:assets';
-import '../styles/global.css';
-import Header from '../components/header.astro';
+import { Font } from "astro:assets";
+import "../styles/global.css";
+import Header from "../components/header.astro";
+import Project from "../components/project.astro";
+import "../styles/projects.css";
 ---
 
 <html lang="en">
@@ -10,10 +12,17 @@ import Header from '../components/header.astro';
     <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
-		<title>Dante Piekart</title>
-		<Font cssVariable="--font-inter" preload />
-	</head>
+    <title>Dante Piekart</title>
+    <Font cssVariable="--font-inter" preload />
+  </head>
   <body>
     <Header />
+    <main class="projects">
+      <Project
+        title="CMD Navigator"
+        description="My graduation project in Communication and Multimedia Design."
+      />
+      <Project title="AutoWeek" description="A look at my work for AutoWeek." />
+    </main>
   </body>
 </html>

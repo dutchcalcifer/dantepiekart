@@ -1,6 +1,6 @@
 ---
-import skills from '../data/skills.json';
-import '../styles/header.css';
+import skills from "../data/skills.json";
+import "../styles/header.css";
 ---
 
 <header>
@@ -8,7 +8,7 @@ import '../styles/header.css';
 
   {skills.length > 0 && (
     <p>
-      <span class="sr-only">Damn good at {skills.join(', ')}.</span>
+      <span class="sr-only">Damn good at {skills.join(", ")}.</span>
       <span aria-hidden="true">
         Damn good at <span data-skill>{skills[0]}</span>
       </span>
