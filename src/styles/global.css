@@ -5,6 +5,7 @@
 }
 
 body {
+  padding-inline: 5%;
   margin: 0;
   font-family: var(--font-inter);
 }
@@ -21,4 +22,13 @@ input,
 select,
 textarea {
   font: inherit;
+}
+
+h1 {
+  font-size: clamp(2rem, 1.333rem + 3.334vw, 4rem);
+}
+
+p {
+  font-size: clamp(1rem, 0.9375rem + 0.3125vw, 1.1875rem);
+  line-height: 1.5;
 }
