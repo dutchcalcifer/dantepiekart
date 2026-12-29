@@ -1,10 +1,36 @@
 ---
-const { title, description } = Astro.props;
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  order: number;
+  title: string;
+  description: string;
+  images?: { file: string; alt: string }[];
+}
+
+const { title, description, images = [] } = Astro.props;
+
+const files = import.meta.glob<ImageMetadata>(
+  "../assets/projects/*.{avif,jpg,jpeg,png,webp}",
+  {
+    eager: true,
+    import: "default",
+  },
+);
+
+const cover = images
+  .map(({ file, alt }) => ({
+    src: files[`../assets/projects/${file}`],
+    alt,
+  }))
+  .find((image) => image.src);
 ---
 
 <article class="project">
-  <div class="project-media"></div>
-
+  <div class="project-media">
+    {cover && <Image src={cover.src} alt={cover.alt} />}
+  </div>
   <div class="project-text">
     <h2>{title}</h2>
     <p>{description}</p>

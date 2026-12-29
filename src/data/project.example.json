@@ -1,0 +1,11 @@
+{
+  "order": 3,
+  "title": "Project title",
+  "description": "A short description of the project.",
+  "images": [
+    {
+      "file": "example.webp",
+      "alt": "Describe what the image shows."
+    }
+  ]
+}

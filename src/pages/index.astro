@@ -1,9 +1,20 @@
 ---
 import { Font } from "astro:assets";
+import type { ComponentProps } from "astro/types";
 import "../styles/global.css";
 import Header from "../components/header.astro";
 import Project from "../components/project.astro";
 import "../styles/projects.css";
+
+const files = import.meta.glob<ComponentProps<typeof Project>>(
+  "../data/projects/*.json",
+  {
+    eager: true,
+    import: "default",
+  },
+);
+
+const projects = Object.values(files).sort((a, b) => a.order - b.order);
 ---
 
 <html lang="en">
@@ -18,11 +29,9 @@ import "../styles/projects.css";
   <body>
     <Header />
     <main class="projects">
-      <Project
-        title="CMD Navigator"
-        description="My graduation project in Communication and Multimedia Design."
-      />
-      <Project title="AutoWeek" description="A look at my work for AutoWeek." />
+      {projects.map((project) => (
+        <Project {...project} />
+      ))}
     </main>
   </body>
 </html>
