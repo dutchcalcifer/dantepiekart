@@ -1,0 +1,14 @@
+/* Show a cursor only while the animation is running. */
+[data-skill][data-running]::after {
+  content: "|";
+}
+
+/* Keep the full list available to screen readers only. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

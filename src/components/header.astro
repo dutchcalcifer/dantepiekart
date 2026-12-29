@@ -1,0 +1,19 @@
+---
+import skills from '../data/skills.json';
+import '../styles/header.css';
+---
+
+<header>
+  <h1>Dante Piekart</h1>
+
+  {skills.length > 0 && (
+    <p>
+      <span class="sr-only">Retegoed in {skills.join(', ')}.</span>
+      <span aria-hidden="true">
+        Retegoed in <span data-skill>{skills[0]}</span>
+      </span>
+    </p>
+  )}
+</header>
+
+<script src="../scripts/typewriter.js"></script>
